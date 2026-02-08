@@ -1,0 +1,38 @@
+@startuml
+title Car Rental API - Class Diagram (Simplified)
+
+abstract class Vehicle {
+  - id: Long
+  - name: String
+  - plateNumber: String
+  - dailyRate: double
+  - active: boolean
+}
+
+class EconomyCar
+class LuxuryCar
+
+class Customer {
+  - id: Long
+  - name: String
+  - email: String
+  - phone: String
+}
+
+class Rental {
+  - id: Long
+  - name: String
+  - startDate: LocalDate
+  - endDate: LocalDate
+  - status: RentalStatus
+  - totalPrice: double
+  - notes: String
+}
+
+Vehicle <|-- EconomyCar
+Vehicle <|-- LuxuryCar
+
+Rental --> Vehicle : many-to-one
+Rental --> Customer : many-to-one
+
+@enduml
